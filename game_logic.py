@@ -49,6 +49,7 @@ def play_game():
             print("Please enter exactly one alphabetical letter.")
             continue
 
+
         if guess in guessed_letters:
             print("You already guessed that letter!")
             continue

@@ -1,0 +1,13 @@
+
+Sehr geehrte/r Lehrer/in,
+
+im Laufe der Entwicklung habe ich den ursprünglichen Code in zwei separate Dateien aufgeteilt:
+
+- `ascii_art.py`: Enthält die ASCII-Art-Phasen des Schneemanns.
+- `game_logic.py`: Enthält die Spiellogik und startet das Spiel.
+
+Daher ist die ursprüngliche Anweisung, `snowman.py` auszuführen, für die aktuelle Projektversion nicht mehr zutreffend.
+
+Das Spiel wird jetzt über `game_logic.py` gestartet. Die Datei `ascii_art.py` wird automatisch importiert.
+
+Mit freundlichen Grüßen
