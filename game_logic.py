@@ -1,34 +1,31 @@
 import random
 from ascii_art import STAGES
 
-# List of secret words
 WORDS = ["python", "git", "github", "snowman", "meltdown"]
 
-# Maximum number of mistakes
 MAX_MISTAKES = len(STAGES) - 1
 
 
 def get_random_word():
-    """Selects a random word from the list."""
     return random.choice(WORDS)
 
 
 def display_game_state(mistakes, secret_word, guessed_letters):
-    # Display the snowman stage for the current number of mistakes.
+    print("\n" + "=" * 35)
+    print("       SNOWMAN MELTDOWN")
+    print("=" * 35)
+
     print(STAGES[mistakes])
 
-    # Build a display version of the secret word.
-    display_word = ""
-    for letter in secret_word:
-        if letter in guessed_letters:
-            display_word += letter + " "
-        else:
-            display_word += "_ "
+    display_word = " ".join(
+        letter if letter in guessed_letters else "_"
+        for letter in secret_word
+    )
 
-    print("Word:", display_word)
-    print("Guessed letters:", ", ".join(guessed_letters))
-    print("Mistakes:", mistakes, "/", MAX_MISTAKES)
-    print()
+    print("Word:            ", display_word)
+    print("Guessed letters: ", ", ".join(guessed_letters))
+    print("Mistakes:        ", mistakes, "/", MAX_MISTAKES)
+    print("=" * 35)
 
 
 def play_game():
@@ -36,24 +33,24 @@ def play_game():
     guessed_letters = []
     mistakes = 0
 
-    print("Welcome to Snowman Meltdown!")
+    print("\nWelcome to Snowman Meltdown!")
 
     while mistakes < MAX_MISTAKES:
+
         display_game_state(mistakes, secret_word, guessed_letters)
 
-        # Check if the word has been completely guessed.
         if all(letter in guessed_letters for letter in secret_word):
             break
 
-        guess = input("Guess a letter: ").lower()
+        guess = input("\nGuess a letter: ").lower().strip()
 
-        # Validate the input.
+        # Input validation
         if len(guess) != 1 or not guess.isalpha():
-            print("Please enter a single letter.")
+            print("Please enter exactly one alphabetical letter.")
             continue
 
         if guess in guessed_letters:
-            print("You already guessed that letter.")
+            print("You already guessed that letter!")
             continue
 
         guessed_letters.append(guess)
@@ -64,10 +61,8 @@ def play_game():
             print("Wrong guess!")
             mistakes += 1
 
-    # Display final game state.
     display_game_state(mistakes, secret_word, guessed_letters)
 
-    # Check the result.
     if all(letter in guessed_letters for letter in secret_word):
         print("Congratulations! You saved the snowman!")
     else:
@@ -75,5 +70,16 @@ def play_game():
         print("The secret word was:", secret_word)
 
 
+def main():
+    while True:
+        play_game()
+
+        replay = input("\nDo you want to play again? (y/n): ").lower().strip()
+
+        if replay != "y":
+            print("\nThanks for playing Snowman Meltdown!")
+            break
+
+
 if __name__ == "__main__":
-    play_game()
+    main()
